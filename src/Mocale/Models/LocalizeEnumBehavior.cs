@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 namespace Mocale.Models;
 
@@ -12,10 +13,11 @@ public record LocalizeEnumBehavior
 	/// </summary>
 	public bool UseAttribute { get; init; } = true;
 
-	/// <summary>
-	/// The attribute to get the translation key from the enum.
-	/// </summary>
-	public Type LocalizeAttribute { get; init; } = typeof(DescriptionAttribute);
+    /// <summary>
+    /// The attribute to get the translation key from the enum.
+    /// </summary>
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
+    public Type LocalizeAttribute { get; init; } = typeof(DescriptionAttribute);
 
 	/// <summary>
 	/// The attribute property from which to retrieve the translation key for the enum.
@@ -38,10 +40,11 @@ public record LocalizeEnumRule
 	/// </summary>
 	public bool UseAttribute { get; init; } = true;
 
-	/// <summary>
-	/// The attribute to get the translation key from the enum.
-	/// </summary>
-	public Type LocalizeAttribute { get; init; } = typeof(DescriptionAttribute);
+    /// <summary>
+    /// The attribute to get the translation key from the enum.
+    /// </summary>
+    [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
+    public Type LocalizeAttribute { get; init; } = typeof(DescriptionAttribute);
 
 	/// <summary>
 	/// The attribute property from which to retrieve the translation key for the enum.

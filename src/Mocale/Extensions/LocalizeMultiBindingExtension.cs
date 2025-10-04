@@ -10,8 +10,8 @@ namespace Mocale.Extensions;
 /// <param name="translatorManager">Translator manager</param>
 [AcceptEmptyServiceProvider]
 [ContentProperty(nameof(Bindings))]
-public class LocalizeMultiBindingExtension(ITranslatorManager translatorManager)
-	: LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
+public partial class LocalizeMultiBindingExtension(ITranslatorManager translatorManager)
+    : LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
 {
 	/// <summary>
 	/// The bindings to use as format parameters
