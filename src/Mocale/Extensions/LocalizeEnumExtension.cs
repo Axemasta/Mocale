@@ -49,21 +49,25 @@ public partial class LocalizeEnumExtension(ITranslatorManager translatorManager)
 	{
 	}
 
-	/// <inheritdoc/>
-	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
-	{
-		return new MultiBinding
-		{
-			StringFormat = StringFormat,
-			Converter = this,
-			Mode = BindingMode.OneWay,
-			Bindings =
-			[
-				new Binding(nameof(translatorManager.CurrentCulture), BindingMode.OneWay, source: translatorManager),
-				new Binding(Path, Mode, source: Source),
-			],
-		};
-	}
+    /// <inheritdoc/>
+    public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
+    {
+        return new MultiBinding()
+        {
+            StringFormat = StringFormat,
+            Converter = this,
+            Mode = BindingMode.OneWay,
+            Bindings =
+            [
+                BindingBase.Create<ITranslatorManager, CultureInfo?>(
+                    static source => source.CurrentCulture,
+                    mode: BindingMode.OneWay,
+                    source: translatorManager),
+                // TODO: Support strong typed enum bindings, perhaps just add binding to here?
+                new Binding(Path, Mode, source: Source)
+            ]
+        };
+    }
 
 	/// <inheritdoc/>
 	public object? Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
