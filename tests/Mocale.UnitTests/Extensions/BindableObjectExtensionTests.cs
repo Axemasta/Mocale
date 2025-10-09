@@ -1573,11 +1573,14 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 			SelectedFruit = Fruit.Apple,
 		};
 
-		BindableObject bindableObject = new Label();
-		var binding = new Binding(nameof(SomeViewModel.SelectedFruit), BindingMode.Default, new UpperCaseWithNumberConverter(), 1337, null, viewModel);
+        BindableObject bindableObject = new Label();
+        var binding = BindingBase.Create<SomeViewModel, Fruit?>(
+            static vm => vm.SelectedFruit,
+            mode: BindingMode.Default,
+            source: viewModel);
 
-		// Act
-		bindableObject.SetEnumTranslation(Label.TextProperty, binding);
+        // Act
+        bindableObject.SetEnumTranslation(Label.TextProperty, binding, converter: new UpperCaseWithNumberConverter(), converterParameter: 1337);
 
 		// Assert
 		var label = Assert.IsType<Label>(bindableObject);
@@ -1770,10 +1773,13 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 			SelectedFruit = Fruit.Apple,
 		};
 
-		var bindableObject = new Label();
-		var binding = new Binding(nameof(SomeViewModel.SelectedFruit), BindingMode.Default, new UpperCaseWithNumberConverter(), 73, null, viewModel);
+        var bindableObject = new Label();
+        var binding = BindingBase.Create<SomeViewModel, Fruit?>(
+            static vm => vm.SelectedFruit,
+            mode: BindingMode.Default,
+            source: viewModel);
 
-		bindableObject.SetEnumTranslation(Label.TextProperty, binding);
+        bindableObject.SetEnumTranslation(Label.TextProperty, binding, converter: new UpperCaseWithNumberConverter(), converterParameter: 73);
 
 		var label = Assert.IsType<Label>(bindableObject);
 		Assert.Equal("APPLE_73", label.Text);
@@ -1972,11 +1978,15 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 			SelectedFruit = Fruit.Apple,
 		};
 
-		var label = new Label();
-		var binding = new Binding(nameof(SomeViewModel.SelectedFruit), BindingMode.Default, new UpperCaseWithNumberConverter(), 182, null, viewModel);
+        var label = new Label();
 
-		// Act
-		var view = label.SetEnumTranslation(Label.TextProperty, binding);
+        var binding = BindingBase.Create<SomeViewModel, Fruit?>(
+            static vm => vm.SelectedFruit,
+            mode: BindingMode.Default,
+            source: viewModel);
+
+        // Act
+        var view = label.SetEnumTranslation(Label.TextProperty, binding, converter: new UpperCaseWithNumberConverter(), converterParameter: 182);
 
 		// Assert
 		Assert.IsType<Label>(view);
@@ -2172,13 +2182,17 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 			SelectedFruit = Fruit.Apple,
 		};
 
-		var label = new Label();
-		var binding = new Binding(nameof(SomeViewModel.SelectedFruit), BindingMode.Default, new UpperCaseWithNumberConverter(), 73, null, viewModel);
+        var label = new Label();
 
-		var view = label.SetEnumTranslation(Label.TextProperty, binding);
+        var binding = BindingBase.Create<SomeViewModel, Fruit?>(
+            static vm => vm.SelectedFruit,
+            mode: BindingMode.Default,
+            source: viewModel);
 
-		Assert.IsType<Label>(view);
-		Assert.Equal("APPLE_73", label.Text);
+        var view = label.SetEnumTranslation(Label.TextProperty, binding, converter: new UpperCaseWithNumberConverter(), converterParameter: 73);
+
+        Assert.IsType<Label>(view);
+        Assert.Equal("APPLE_73", label.Text);
 
 		// Act
 		var itITLocalization = new Localization(new CultureInfo("it-IT"))
@@ -3181,10 +3195,10 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 		}
 	}
 
-	private sealed partial class SomeViewModel : ObservableObject
-	{
-		[ObservableProperty]
-		public partial double Temperature { get; set; }
+    internal sealed partial class SomeViewModel : ObservableObject
+    {
+        [ObservableProperty]
+        public partial double Temperature { get; set; }
 
 		[ObservableProperty]
 		public partial string Name { get; set; } = string.Empty;
@@ -3193,10 +3207,10 @@ public partial class BindableObjectExtensionTests : ControlsFixtureBase
 		public partial Fruit? SelectedFruit { get; set; }
 	}
 
-	private enum Fruit
-	{
-		[Description("Fruit_Banana")]
-		Banana,
+    internal enum Fruit
+    {
+        [Description("Fruit_Banana")]
+        Banana,
 
 		[Description("Fruit_Apple")]
 		Apple,

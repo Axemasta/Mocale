@@ -91,27 +91,27 @@ public static class BindableObjectExtension
 		bindableObject.SetBinding(property, binding);
 	}
 
-	/// <summary>
-	/// Set Enum Translation
-	/// </summary>
-	/// <param name="bindableObject">The bindable object to apply a translation</param>
-	/// <param name="property">The bindable property to target for translation</param>
-	/// <param name="source">The binding you wish to localize, the type must be an enum</param>
-	/// <param name="stringFormat">The string format to apply to the binding</param>
-	public static void SetEnumTranslation(this BindableObject bindableObject, BindableProperty property, Binding source, string stringFormat = "{0}")
-	{
-		ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
-		ArgumentNullException.ThrowIfNull(source, nameof(source));
+    /// <summary>
+    /// Set Enum Translation
+    /// </summary>
+    /// <param name="bindableObject">The bindable object to apply a translation</param>
+    /// <param name="property">The bindable property to target for translation</param>
+    /// <param name="source">The binding you wish to localize, the type must be an enum</param>
+    /// <param name="stringFormat">The string format to apply to the binding</param>
+    /// <param name="converter">The converter to use to further transform the value, this will be applied after the enum is localized</param>
+    /// <param name="converterParameter">The converter parameter to pass to the converter if it has been set</param>
+    public static void SetEnumTranslation(this BindableObject bindableObject, BindableProperty property, BindingBase source, string stringFormat = "{0}", IValueConverter? converter = null, object? converterParameter = null)
+    {
+        ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
+        ArgumentNullException.ThrowIfNull(source, nameof(source));
 
-		var extension = new LocalizeEnumExtension
-		{
-			Path = source.Path,
-			Source = source.Source,
-			Mode = source.Mode,
-			StringFormat = stringFormat,
-			Converter = source.Converter,
-			ConverterParameter = source.ConverterParameter,
-		};
+        var extension = new LocalizeEnumExtension()
+        {
+            EnumBinding = source,
+            StringFormat = stringFormat,
+            Converter = converter,
+            ConverterParameter = converterParameter,
+        };
 
 		bindableObject.SetBinding(property, extension.ProvideValue(EmptyServiceProvider.Instance));
 	}
@@ -129,11 +129,15 @@ public static class BindableObjectExtension
 	{
 		ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
 
-		var extension = new LocalizeEnumExtension
-		{
-			Source = enumValue,
-			StringFormat = stringFormat,
-		};
+        var binding = BindingBase.Create<Enum, Enum>(
+            static num => num,
+            source: enumValue);
+
+        var extension = new LocalizeEnumExtension()
+        {
+            EnumBinding = binding,
+            StringFormat = stringFormat,
+        };
 
 		if (converter is not null)
 		{
@@ -227,20 +231,22 @@ public static class BindableObjectExtension
 		return view;
 	}
 
-	/// <summary>
-	/// Set Enum Translation
-	/// </summary>
-	/// <typeparam name="TView">The type of the view having the translation applied</typeparam>
-	/// <param name="view">The view to apply a translation</param>
-	/// <param name="property">The bindable property to target for translation</param>
-	/// <param name="source">The binding you wish to localize, the type must be an enum</param>
-	/// <param name="stringFormat">The string format to apply to the binding</param>
-	public static TView SetEnumTranslation<TView>(this TView view, BindableProperty property, Binding source, string stringFormat = "{0}")
-		where TView : View
-	{
-		SetEnumTranslation(view as BindableObject, property, source, stringFormat);
-		return view;
-	}
+    /// <summary>
+    /// Set Enum Translation
+    /// </summary>
+    /// <typeparam name="TView">The type of the view having the translation applied</typeparam>
+    /// <param name="view">The view to apply a translation</param>
+    /// <param name="property">The bindable property to target for translation</param>
+    /// <param name="source">The binding you wish to localize, the type must be an enum</param>
+    /// <param name="stringFormat">The string format to apply to the binding</param>
+    /// <param name="converter">The converter to use to further transform the value, this will be applied after the enum is localized</param>
+    /// <param name="converterParameter">The converter parameter to pass to the converter if it has been set</param>
+    public static TView SetEnumTranslation<TView>(this TView view, BindableProperty property, BindingBase source, string stringFormat = "{0}", IValueConverter? converter = null, object? converterParameter = null)
+        where TView : View
+    {
+        SetEnumTranslation(view as BindableObject, property, source, stringFormat, converter, converterParameter);
+        return view;
+    }
 
 	/// <summary>
 	/// Set Enum Value Translation
