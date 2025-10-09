@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Globalization;
 using Ardalis.GuardClauses;
 
@@ -36,16 +37,21 @@ public partial class LocalizeMultiBindingExtension(ITranslatorManager translator
 	{
 	}
 
-	/// <inheritdoc/>
-	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
-	{
-		Guard.Against.NullOrEmpty(TranslationKey);
-		Guard.Against.NullOrEmpty(Bindings);
+    private string TranslatedValue => translatorManager[TranslationKey!];
 
-		var bindings = new List<BindingBase>
-		{
-			new Binding($"[{TranslationKey}]", BindingMode.OneWay, source: translatorManager),
-		};
+    /// <inheritdoc/>
+    public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
+    {
+        Guard.Against.NullOrEmpty(TranslationKey, nameof(TranslationKey));
+        Guard.Against.NullOrEmpty(Bindings, nameof(Bindings));
+
+        var bindings = new List<BindingBase>()
+        {
+            BindingBase.Create<LocalizeMultiBindingExtension, string>(
+                static source => source.TranslatedValue,
+                mode: BindingMode.OneWay,
+                source: this)
+        };
 
 		bindings.AddRange(Bindings);
 
@@ -58,13 +64,19 @@ public partial class LocalizeMultiBindingExtension(ITranslatorManager translator
 		};
 	}
 
-	/// <inheritdoc/>
-	public object Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
-	{
-		if (values is null || values.Length != Bindings.Count + 1)
-		{
-			return string.Empty;
-		}
+    /// <inheritdoc />
+    protected override void OnTranslatorManagerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        OnPropertyChanged(nameof(TranslatedValue));
+    }
+
+    /// <inheritdoc/>
+    public object Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
+    {
+        if (values is null || values.Length != Bindings.Count + 1)
+        {
+            return string.Empty;
+        }
 
 		if (values[0] is null)
 		{
