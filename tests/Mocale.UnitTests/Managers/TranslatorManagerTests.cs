@@ -236,9 +236,15 @@ public class TranslatorManagerTests : FixtureBase
 	}
 
 	[Fact]
-	public void Translate_WhenInternalLocalizationsContainsKey_ShouldReturnLocalization()
+	public void Translate_WhenInternalLocalizationsContainsKeyAndExternalProviderIsEnabled_ShouldReturnLocalization()
 	{
 		// Arrange
+		configManager.SetupGet(m => m.Configuration)
+			.Returns(new MocaleConfiguration
+			{
+				UseExternalProvider = true,
+			});
+
 		var localization = new Localization(new CultureInfo("en-GB"))
 		{
 			Translations = new Dictionary<string, string>
@@ -258,6 +264,37 @@ public class TranslatorManagerTests : FixtureBase
 		Assert.Equal("I am the first key", translation);
 
 		logger.VerifyLog(log => log.LogDebug("Key: {Key} was found in backup localizations", "KeyOne"), Times.Once());
+	}
+
+	[Fact]
+	public void Translate_WhenInternalLocalizationsContainsKeyAndExternalProviderIsDisabled_ShouldNotLog()
+	{
+		// Arrange
+		configManager.SetupGet(m => m.Configuration)
+			.Returns(new MocaleConfiguration
+			{
+				UseExternalProvider = false,
+			});
+
+		var localization = new Localization(new CultureInfo("en-GB"))
+		{
+			Translations = new Dictionary<string, string>
+			{
+				{ "KeyOne", "I am the first key" },
+			},
+		};
+
+		var sut = GetSut<TranslatorManager>();
+
+		sut.UpdateTranslations(localization, TranslationSource.Internal);
+
+		// Act
+		var translation = sut.Translate("KeyOne");
+
+		// Assert
+		Assert.Equal("I am the first key", translation);
+
+		logger.VerifyLog(log => log.LogDebug("Key: {Key} was found in backup localizations", "KeyOne"), Times.Never());
 	}
 
 	[Fact]
