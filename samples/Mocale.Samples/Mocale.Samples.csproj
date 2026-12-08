@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<MauiVersion>10.0.80</MauiVersion>
@@ -14,6 +14,7 @@
 		<MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation>
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<Nullable>enable</Nullable>
+		<XamlInflator>SourceGen</XamlInflator>
 
 		<!-- Display name -->
 		<ApplicationTitle>Mocale.Samples</ApplicationTitle>
