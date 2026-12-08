@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace Mocale.Extensions;
@@ -83,6 +84,8 @@ public partial class LocalizeBindingExtension(ITranslatorManager translatorManag
 	}
 
 	/// <inheritdoc />
+	[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Binding paths come from XAML and are resolved against types preserved by the XAML compiler.")]
+	[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(Managers.TranslatorManager))]
 	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
 	{
 		if (!string.IsNullOrEmpty(TranslationKey))
