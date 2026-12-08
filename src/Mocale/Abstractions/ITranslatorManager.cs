@@ -27,4 +27,11 @@ public interface ITranslatorManager : INotifyPropertyChanged
 	/// <param name="parameters">Parameters to translate</param>
 	/// <returns>Translation result</returns>
 	string Translate(string key, object[] parameters);
+
+	/// <summary>
+	/// Gets the translation for the specified key.
+	/// </summary>
+	/// <param name="key">The key to translate.</param>
+	/// <value>The translation for the specified key.</value>
+	string this[string key] { get; }
 }
