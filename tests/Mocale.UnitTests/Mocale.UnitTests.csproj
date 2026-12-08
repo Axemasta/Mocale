@@ -24,19 +24,14 @@
 		<PackageReference Include="Microsoft.NET.Test.Sdk"/>
 		<PackageReference Include="Moq.Contrib.HttpClient"/>
 		<PackageReference Include="Verify.SourceGenerators"/>
-		<PackageReference Include="Verify.Xunit"/>
-		<PackageReference Include="xunit"/>
-		<PackageReference Include="xunit.runner.visualstudio">
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-			<PrivateAssets>all</PrivateAssets>
-		</PackageReference>
-		<PackageReference Include="coverlet.collector">
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-			<PrivateAssets>all</PrivateAssets>
-		</PackageReference>
+		<PackageReference Include="Verify.XunitV3"/>
+		<PackageReference Include="xunit.v3"/>
+		<PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage"/>
 		<PackageReference Include="Moq"/>
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory"/>
 		<PackageReference Include="Ardalis.GuardClauses"/>
+		<!-- The source generator loads Humanizer at runtime, the xunit v3 exe host needs it in deps.json -->
+		<PackageReference Include="Humanizer.Core"/>
 		<PackageReference Include="ResXResourceReader.NetStandard"/>
 	</ItemGroup>
 

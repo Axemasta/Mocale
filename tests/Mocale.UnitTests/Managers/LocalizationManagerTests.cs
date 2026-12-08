@@ -307,7 +307,7 @@ public class LocalizationManagerTests : FixtureBase<ILocalizationManager>
 
 		// Small delay to reduce test flake on CI due to fire & forget call
 		// maybe this is tech debt?
-		await Task.Delay(50);
+		await Task.Delay(50, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.True(initialized);
@@ -379,7 +379,7 @@ public class LocalizationManagerTests : FixtureBase<ILocalizationManager>
 
 		// Small delay to reduce test flake on CI due to fire & forget call
 		// maybe this is tech debt?
-		await Task.Delay(50);
+		await Task.Delay(50, TestContext.Current.CancellationToken);
 
 		// Assert
 		Assert.True(initialized);
