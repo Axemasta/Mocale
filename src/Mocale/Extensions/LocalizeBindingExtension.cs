@@ -32,6 +32,13 @@ public partial class LocalizeBindingExtension(ITranslatorManager translatorManag
 	public string Path { get; set; } = ".";
 
 	/// <summary>
+	/// A pre-built binding to use as the bound value, for example one created with <c>BindingBase.Create</c>.
+	/// When set, <see cref="Path"/>, <see cref="Mode"/>, <see cref="Converter"/>, <see cref="ConverterParameter"/>
+	/// and <see cref="Source"/> are ignored; configure these on the binding itself.
+	/// </summary>
+	public BindingBase? ValueBinding { get; set; }
+
+	/// <summary>
 	/// Binding Mode
 	/// </summary>
 	public BindingMode Mode { get; set; } = BindingMode.OneWay;
@@ -98,7 +105,7 @@ public partial class LocalizeBindingExtension(ITranslatorManager translatorManag
 				Bindings =
 				[
 					new Binding($"[{TranslationKey}]", BindingMode.OneWay, source: translatorManager),
-					new Binding(Path, Mode, Converter, ConverterParameter, source: Source),
+					ValueBinding ?? new Binding(Path, Mode, Converter, ConverterParameter, source: Source),
 				],
 			};
 		}
@@ -113,7 +120,7 @@ public partial class LocalizeBindingExtension(ITranslatorManager translatorManag
 				Bindings =
 				[
 					new Binding(nameof(ITranslatorManager.CurrentCulture), BindingMode.OneWay, source: translatorManager),
-					new Binding(Path, Mode, source: Source),
+					ValueBinding ?? new Binding(Path, Mode, source: Source),
 				],
 			};
 		}

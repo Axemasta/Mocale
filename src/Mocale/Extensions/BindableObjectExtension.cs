@@ -59,6 +59,57 @@ public static class BindableObjectExtension
 	}
 
 	/// <summary>
+	/// Set Translation With Single Binding, accepting any binding (e.g. one created with <c>BindingBase.Create</c>)
+	/// so the call site avoids string based binding paths and is trimming safe.
+	/// Configure the converter and mode on the binding itself.
+	/// </summary>
+	/// <param name="bindableObject">The bindable object to apply a translation</param>
+	/// <param name="property">The bindable property to target for translation</param>
+	/// <param name="source">The source binding</param>
+	/// <param name="translationKey">The translation key</param>
+	/// <param name="stringFormat">The string format to pass to the binding</param>
+	public static void SetTranslationBinding(this BindableObject bindableObject, BindableProperty property, BindingBase source, string translationKey, string stringFormat = "{0}")
+	{
+		ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
+		ArgumentNullException.ThrowIfNull(source, nameof(source));
+
+		var extension = new LocalizeBindingExtension
+		{
+			TranslationKey = translationKey,
+			ValueBinding = source,
+			StringFormat = stringFormat,
+		};
+
+		bindableObject.SetBinding(property, extension.ProvideValue(EmptyServiceProvider.Instance));
+	}
+
+	/// <summary>
+	/// Set Translation With Single Binding and a key converter, accepting any binding
+	/// (e.g. one created with <c>BindingBase.Create</c>) so the call site is trimming safe.
+	/// </summary>
+	/// <param name="bindableObject">The bindable object to apply a translation</param>
+	/// <param name="property">The bindable property to target for translation</param>
+	/// <param name="source">The source binding</param>
+	/// <param name="keyConverter">The key converter</param>
+	/// <param name="keyConverterParameter">The key converter parameter</param>
+	/// <param name="stringFormat">The string format to pass to the binding</param>
+	public static void SetTranslationBinding(this BindableObject bindableObject, BindableProperty property, BindingBase source, IKeyConverter keyConverter, object? keyConverterParameter = null, string stringFormat = "{0}")
+	{
+		ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
+		ArgumentNullException.ThrowIfNull(source, nameof(source));
+
+		var extension = new LocalizeBindingExtension
+		{
+			KeyConverter = keyConverter,
+			KeyConverterParameter = keyConverterParameter,
+			ValueBinding = source,
+			StringFormat = stringFormat,
+		};
+
+		bindableObject.SetBinding(property, extension.ProvideValue(EmptyServiceProvider.Instance));
+	}
+
+	/// <summary>
 	///
 	/// </summary>
 	/// <param name="bindableObject"></param>
@@ -177,6 +228,33 @@ public static class BindableObjectExtension
 		bindableObject.SetBinding(property, binding);
 	}
 
+	/// <summary>
+	/// Set Translation With Multiple Bindings, accepting any bindings (e.g. created with <c>BindingBase.Create</c>)
+	/// </summary>
+	/// <param name="bindableObject">The bindable object to apply a translation</param>
+	/// <param name="property">The bindable property to target for translation</param>
+	/// <param name="translationKey">The translation key</param>
+	/// <param name="sources">The bindings you wish to use as parameters to localize</param>
+	/// <param name="stringFormat">The string format to apply to the binding</param>
+	public static void SetTranslationMultiBinding(this BindableObject bindableObject, BindableProperty property, string translationKey, BindingBase[] sources, string stringFormat = "{0}")
+	{
+		ArgumentNullException.ThrowIfNull(bindableObject, nameof(bindableObject));
+		ArgumentNullException.ThrowIfNull(sources, nameof(sources));
+
+		var extension = new LocalizeMultiBindingExtension
+		{
+			TranslationKey = translationKey,
+			StringFormat = stringFormat,
+		};
+
+		foreach (var source in sources)
+		{
+			extension.Bindings.Add(source);
+		}
+
+		bindableObject.SetBinding(property, extension.ProvideValue(EmptyServiceProvider.Instance));
+	}
+
 	#endregion
 
 	#region Fluent Methods
@@ -275,6 +353,37 @@ public static class BindableObjectExtension
 	/// <param name="sources">The bindings you wish to use as parameters to localize</param>
 	/// <param name="stringFormat">The string format to apply to the binding</param>
 	public static TView SetTranslationMultiBinding<TView>(this TView view, BindableProperty property, string translationKey, Binding[] sources, string stringFormat = "{0}")
+		where TView : View
+	{
+		SetTranslationMultiBinding(view as BindableObject, property, translationKey, sources, stringFormat);
+		return view;
+	}
+
+	/// <summary>
+	/// Set Translation With Single Binding, accepting any binding (e.g. one created with <c>BindingBase.Create</c>)
+	/// </summary>
+	/// <typeparam name="TView">The type of the view having the translation applied</typeparam>
+	/// <param name="view">The view to apply a translation</param>
+	/// <param name="property">The bindable property to target for translation</param>
+	/// <param name="source">The source binding</param>
+	/// <param name="translationKey">The translation key</param>
+	public static TView SetTranslationBinding<TView>(this TView view, BindableProperty property, BindingBase source, string translationKey)
+		where TView : View
+	{
+		SetTranslationBinding(view as BindableObject, property, source, translationKey);
+		return view;
+	}
+
+	/// <summary>
+	/// Set Translation With Multiple Bindings, accepting any bindings (e.g. created with <c>BindingBase.Create</c>)
+	/// </summary>
+	/// <typeparam name="TView">The type of the view having the translation applied</typeparam>
+	/// <param name="view">The view to apply a translation</param>
+	/// <param name="property">The bindable property to target for translation</param>
+	/// <param name="translationKey">The translation key</param>
+	/// <param name="sources">The bindings you wish to use as parameters to localize</param>
+	/// <param name="stringFormat">The string format to apply to the binding</param>
+	public static TView SetTranslationMultiBinding<TView>(this TView view, BindableProperty property, string translationKey, BindingBase[] sources, string stringFormat = "{0}")
 		where TView : View
 	{
 		SetTranslationMultiBinding(view as BindableObject, property, translationKey, sources, stringFormat);

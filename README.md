@@ -328,6 +328,17 @@ private async Task ChangeCultureToFrench()
 }
 ```
 
+## Trimming / AOT
+
+Mocale and its provider/cache packages are marked `IsTrimmable` and `IsAotCompatible`. A few things to keep in mind:
+
+- Json parsing is source generated, no reflection is used to read translation files.
+- Prefer binding overloads that accept `BindingBase` and create bindings with `BindingBase.Create(static (Vm vm) => vm.Prop)`
+  rather than string-path `Binding` objects, which raise IL2026 in your own code when trimming.
+- Enum localization reads attributes off your enum fields, enums used via `{Localize}` / `SetEnumTranslation` are
+  preserved, if you localize an enum only through reflection, make sure it is preserved from trimming.
+- If you set `TrimMode` to `full` on iOS and hit runtime crashes inside MAUI itself, use `partial` instead.
+
 ## Source Generators
 
 The `Mocale.SourceGenerators` package provides some extra useful features for develepment.
