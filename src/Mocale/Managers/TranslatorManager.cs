@@ -40,7 +40,7 @@ internal partial class TranslatorManager : IInternalTranslatorManager
 
 	#region Methods
 
-    public string this[string resourceKey] => Translate(resourceKey);
+	public string this[string resourceKey] => Translate(resourceKey);
 
 	#endregion Methods
 
@@ -57,7 +57,11 @@ internal partial class TranslatorManager : IInternalTranslatorManager
 
 		if (BackupLocalizations.TryGetValue(key, out var internalTranslation))
 		{
-			LogKeyKeyWasFoundInBackupLocalizations(key);
+			if (mocaleConfiguration.UseExternalProvider)
+			{
+				LogKeyKeyWasFoundInBackupLocalizations(key);
+			}
+
 			return internalTranslation;
 		}
 

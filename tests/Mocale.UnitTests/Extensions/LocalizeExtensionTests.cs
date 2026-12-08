@@ -62,12 +62,12 @@ public class LocalizeExtensionTests : FixtureBase<LocalizeExtension>
 		// Act
 		var binding = Sut.ProvideValue(serviceProvider);
 
-        // Assert
-        var typedBinding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(binding);
-        Assert.Equal(BindingMode.OneWay, binding.Mode);
-        Assert.Equal(Sut, typedBinding.Source);
-        Assert.Null(typedBinding.Converter);
-    }
+		// Assert
+		var typedBinding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(binding);
+		Assert.Equal(BindingMode.OneWay, binding.Mode);
+		Assert.Equal(Sut, typedBinding.Source);
+		Assert.Null(typedBinding.Converter);
+	}
 
 	[Fact]
 	public void ProvideValue_WhenConverterIsSet_ShouldPassConverter()
@@ -81,12 +81,12 @@ public class LocalizeExtensionTests : FixtureBase<LocalizeExtension>
 		// Act
 		var binding = Sut.ProvideValue(serviceProvider);
 
-        // Assert
-        var typedBinding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(binding);
-        Assert.Equal(BindingMode.OneWay, typedBinding.Mode);
-        Assert.Equal(Sut, typedBinding.Source);
-        Assert.Equal(converter, typedBinding.Converter);
-    }
+		// Assert
+		var typedBinding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(binding);
+		Assert.Equal(BindingMode.OneWay, typedBinding.Mode);
+		Assert.Equal(Sut, typedBinding.Source);
+		Assert.Equal(converter, typedBinding.Converter);
+	}
 
 	[Fact]
 	public void ProvideValue_ShouldBehaveTheSame_WhenUsingIMarkupExtension()
@@ -100,12 +100,12 @@ public class LocalizeExtensionTests : FixtureBase<LocalizeExtension>
 		// Act
 		var bindingBase = ((IMarkupExtension)Sut).ProvideValue(serviceProvider);
 
-        // Assert
-        var binding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(bindingBase);
-        Assert.Equal(BindingMode.OneWay, binding.Mode);
-        Assert.Equal(Sut, binding.Source);
-        Assert.Equal(converter, binding.Converter);
-    }
+		// Assert
+		var binding = Assert.IsType<TypedBinding<LocalizeExtension, string>>(bindingBase);
+		Assert.Equal(BindingMode.OneWay, binding.Mode);
+		Assert.Equal(Sut, binding.Source);
+		Assert.Equal(converter, binding.Converter);
+	}
 
 	[Fact]
 	public void IntegrationTest()

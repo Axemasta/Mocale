@@ -37,7 +37,7 @@ public class MocaleBuilder
 	{
 		// I do this so that IMocaleConfiguration preserves its immutability with only getters, little jank...
 		var config = ConfigurationManager.Configuration as MocaleConfiguration
-		             ?? throw new InvalidCastException($"Unable to cast {nameof(IMocaleConfiguration)} as {nameof(MocaleConfiguration)}");
+					 ?? throw new InvalidCastException($"Unable to cast {nameof(IMocaleConfiguration)} as {nameof(MocaleConfiguration)}");
 
 		configureMocale.Invoke(config);
 

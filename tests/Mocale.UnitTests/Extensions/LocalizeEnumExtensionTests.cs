@@ -47,12 +47,12 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 		Assert.Equal(translatorManagerMock.Object, extensionTranslatorManager);
 	}
 
-    [Fact]
-    public void ProvideValue_WhenUsingDefault_ShouldCreateWithDefaults()
-    {
-        // Arrange
-        var source = new Picker();
-        Sut.EnumBinding = new Binding("Name", BindingMode.OneWay, source: source);
+	[Fact]
+	public void ProvideValue_WhenUsingDefault_ShouldCreateWithDefaults()
+	{
+		// Arrange
+		var source = new Picker();
+		Sut.EnumBinding = new Binding("Name", BindingMode.OneWay, source: source);
 
 		// Act
 		var multiBinding = Sut.ProvideValue(serviceProvider);
@@ -63,9 +63,9 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 		Assert.Equal(BindingMode.OneWay, multiBinding.Mode);
 		Assert.Equal(2, multiBinding.Bindings.Count);
 
-        var bindingOne = Assert.IsType<TypedBinding<ITranslatorManager, CultureInfo?>>(multiBinding.Bindings[0]);
-        Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
-        Assert.Equal(translatorManager, bindingOne.Source);
+		var bindingOne = Assert.IsType<TypedBinding<ITranslatorManager, CultureInfo?>>(multiBinding.Bindings[0]);
+		Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
+		Assert.Equal(translatorManager, bindingOne.Source);
 
 		var bindingTwo = Assert.IsType<Binding>(multiBinding.Bindings[1]);
 		Assert.Equal("Name", bindingTwo.Path);
@@ -82,10 +82,10 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 		var converter = Mock.Of<IValueConverter>();
 		var source = new Picker();
 
-        Sut.EnumBinding = new Binding("Name", BindingMode.TwoWay, source: source);
-        Sut.StringFormat = "!!{0}__";
-        Sut.Converter = converter;
-        Sut.ConverterParameter = 1357;
+		Sut.EnumBinding = new Binding("Name", BindingMode.TwoWay, source: source);
+		Sut.StringFormat = "!!{0}__";
+		Sut.Converter = converter;
+		Sut.ConverterParameter = 1357;
 
 		// Act
 		var multiBinding = Sut.ProvideValue(serviceProvider);
@@ -96,9 +96,9 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 		Assert.Equal(BindingMode.OneWay, multiBinding.Mode);
 		Assert.Equal(2, multiBinding.Bindings.Count);
 
-        var bindingOne = Assert.IsType<TypedBinding<ITranslatorManager, CultureInfo?>>(multiBinding.Bindings[0]);
-        Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
-        Assert.Equal(translatorManager, bindingOne.Source);
+		var bindingOne = Assert.IsType<TypedBinding<ITranslatorManager, CultureInfo?>>(multiBinding.Bindings[0]);
+		Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
+		Assert.Equal(translatorManager, bindingOne.Source);
 
 		var bindingTwo = Assert.IsType<Binding>(multiBinding.Bindings[1]);
 		Assert.Equal("Name", bindingTwo.Path);
@@ -284,10 +284,10 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 
 		var viewModel = new VehicleViewModel();
 
-        Sut.EnumBinding = BindingBase.Create<VehicleViewModel, Vehicle?>(
-            static vm => vm.SelectedVehicle,
-            mode: BindingMode.OneWay,
-            source: viewModel);
+		Sut.EnumBinding = BindingBase.Create<VehicleViewModel, Vehicle?>(
+			static vm => vm.SelectedVehicle,
+			mode: BindingMode.OneWay,
+			source: viewModel);
 
 		label.SetBinding(Label.TextProperty, Sut.ProvideValue(Mock.Of<IServiceProvider>()));
 
@@ -405,9 +405,9 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 
 	#region Test Data
 
-    internal enum Vehicle
-    {
-        [Description("Key_Car")] Car,
+	internal enum Vehicle
+	{
+		[Description("Key_Car")] Car,
 
 		[Description("Key_Lorry")]
 		Lorry,
@@ -449,11 +449,11 @@ public partial class LocalizeEnumExtensionTests : FixtureBase<LocalizeEnumExtens
 		public string CustomTranslationKey { get; } = value;
 	}
 
-    internal sealed partial class VehicleViewModel : ObservableObject
-    {
-        [ObservableProperty]
-        public partial Vehicle? SelectedVehicle { get; set; }
-    }
+	internal sealed partial class VehicleViewModel : ObservableObject
+	{
+		[ObservableProperty]
+		public partial Vehicle? SelectedVehicle { get; set; }
+	}
 
 	private sealed class FlagConverter : IValueConverter
 	{

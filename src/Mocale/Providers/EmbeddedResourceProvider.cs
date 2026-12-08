@@ -74,13 +74,13 @@ internal partial class EmbeddedResourceProvider(
 			return null;
 		}
 
-        try
-        {
-            return JsonSerializer.Deserialize(fileStream, LocalizationJsonContext.Default.DictionaryStringString) ?? [];
-        }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "An exception occurred loading & parsing assembly resource {FilePath}", filePath);
+		try
+		{
+			return JsonSerializer.Deserialize(fileStream, LocalizationJsonContext.Default.DictionaryStringString) ?? [];
+		}
+		catch (Exception ex)
+		{
+			LogAnExceptionOccurredLoadingParsingAssemblyResourceFilePath(ex, filePath);
 
 			return null;
 		}

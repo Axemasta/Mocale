@@ -12,7 +12,7 @@ namespace Mocale.Extensions;
 [AcceptEmptyServiceProvider]
 [ContentProperty(nameof(Bindings))]
 public partial class LocalizeMultiBindingExtension(ITranslatorManager translatorManager)
-    : LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
+	: LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
 {
 	/// <summary>
 	/// The bindings to use as format parameters
@@ -37,21 +37,21 @@ public partial class LocalizeMultiBindingExtension(ITranslatorManager translator
 	{
 	}
 
-    private string TranslatedValue => translatorManager[TranslationKey!];
+	private string TranslatedValue => translatorManager[TranslationKey!];
 
-    /// <inheritdoc/>
-    public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
-    {
-        Guard.Against.NullOrEmpty(TranslationKey, nameof(TranslationKey));
-        Guard.Against.NullOrEmpty(Bindings, nameof(Bindings));
+	/// <inheritdoc/>
+	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
+	{
+		Guard.Against.NullOrEmpty(TranslationKey, nameof(TranslationKey));
+		Guard.Against.NullOrEmpty(Bindings, nameof(Bindings));
 
-        var bindings = new List<BindingBase>()
-        {
-            BindingBase.Create<LocalizeMultiBindingExtension, string>(
-                static source => source.TranslatedValue,
-                mode: BindingMode.OneWay,
-                source: this)
-        };
+		var bindings = new List<BindingBase>()
+		{
+			BindingBase.Create<LocalizeMultiBindingExtension, string>(
+				static source => source.TranslatedValue,
+				mode: BindingMode.OneWay,
+				source: this)
+		};
 
 		bindings.AddRange(Bindings);
 
@@ -64,19 +64,19 @@ public partial class LocalizeMultiBindingExtension(ITranslatorManager translator
 		};
 	}
 
-    /// <inheritdoc />
-    protected override void OnTranslatorManagerPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        OnPropertyChanged(nameof(TranslatedValue));
-    }
+	/// <inheritdoc />
+	protected override void OnTranslatorManagerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		OnPropertyChanged(nameof(TranslatedValue));
+	}
 
-    /// <inheritdoc/>
-    public object Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
-    {
-        if (values is null || values.Length != Bindings.Count + 1)
-        {
-            return string.Empty;
-        }
+	/// <inheritdoc/>
+	public object Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
+	{
+		if (values is null || values.Length != Bindings.Count + 1)
+		{
+			return string.Empty;
+		}
 
 		if (values[0] is null)
 		{

@@ -10,27 +10,27 @@ namespace Mocale.Extensions;
 [AcceptEmptyServiceProvider]
 [ContentProperty(nameof(EnumBinding))]
 public partial class LocalizeEnumExtension(ITranslatorManager translatorManager)
-    : LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
+	: LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
 {
-    /// <summary>
-    /// The binding
-    /// </summary>
-    public BindingBase? EnumBinding { get; set; }
+	/// <summary>
+	/// The binding
+	/// </summary>
+	public BindingBase? EnumBinding { get; set; }
 
-    /// <summary>
-    /// Converter for the binding
-    /// </summary>
-    public IValueConverter? Converter { get; set; }
+	/// <summary>
+	/// Converter for the binding
+	/// </summary>
+	public IValueConverter? Converter { get; set; }
 
 	/// <summary>
 	/// Converter parameter for the binding
 	/// </summary>
 	public object? ConverterParameter { get; set; }
 
-    /// <summary>
-    /// String format for the binding
-    /// </summary>
-    public string StringFormat { get; set; } = "{0}";
+	/// <summary>
+	/// String format for the binding
+	/// </summary>
+	public string StringFormat { get; set; } = "{0}";
 
 	/// <summary>
 	/// Localize Extension
@@ -40,26 +40,26 @@ public partial class LocalizeEnumExtension(ITranslatorManager translatorManager)
 	{
 	}
 
-    /// <inheritdoc/>
-    public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
-    {
-        Guard.Against.Null(EnumBinding, nameof(EnumBinding));
+	/// <inheritdoc/>
+	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
+	{
+		Guard.Against.Null(EnumBinding, nameof(EnumBinding));
 
-        return new MultiBinding()
-        {
-            StringFormat = StringFormat,
-            Converter = this,
-            Mode = BindingMode.OneWay,
-            Bindings =
-            [
-                BindingBase.Create<ITranslatorManager, CultureInfo?>(
-                    static source => source.CurrentCulture,
-                    mode: BindingMode.OneWay,
-                    source: translatorManager),
-                EnumBinding
-            ]
-        };
-    }
+		return new MultiBinding()
+		{
+			StringFormat = StringFormat,
+			Converter = this,
+			Mode = BindingMode.OneWay,
+			Bindings =
+			[
+				BindingBase.Create<ITranslatorManager, CultureInfo?>(
+					static source => source.CurrentCulture,
+					mode: BindingMode.OneWay,
+					source: translatorManager),
+				EnumBinding
+			]
+		};
+	}
 
 	/// <inheritdoc/>
 	public object? Convert(object[]? values, Type targetType, object parameter, CultureInfo culture)
