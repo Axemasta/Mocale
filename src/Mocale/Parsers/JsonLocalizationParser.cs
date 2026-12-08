@@ -16,8 +16,15 @@ internal partial class JsonLocalizationParser(ILogger<JsonLocalizationParser> lo
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "An exception occurred parsing localization stream");
+            LogAnExceptionOccurredParsingLocalizationStream(ex);
             return null;
         }
     }
+
+	#region Logging
+
+	[LoggerMessage(LogLevel.Error, "An exception occurred parsing localization stream")]
+	partial void LogAnExceptionOccurredParsingLocalizationStream(Exception exception);
+
+	#endregion Logging
 }

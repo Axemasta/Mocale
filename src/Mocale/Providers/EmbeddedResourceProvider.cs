@@ -80,7 +80,7 @@ internal partial class EmbeddedResourceProvider(
         }
         catch (Exception ex)
         {
-            logger.LogError(ex, "An exception occurred loading & parsing assembly resource {FilePath}", filePath);
+            LogAnExceptionOccurredLoadingParsingAssemblyResourceFilePath(ex, filePath);
 
 			return null;
 		}
