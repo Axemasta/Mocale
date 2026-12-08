@@ -1,16 +1,22 @@
 using System.Globalization;
 using Microsoft.Extensions.Logging.Abstractions;
-using SQLite;
 using Mocale.Cache.SQLite.Abstractions;
 using Mocale.Cache.SQLite.Entities;
 using Mocale.Cache.SQLite.Repositories;
+using SQLite;
 
 namespace Mocale.UnitTests.Cache;
 
-public class TranslationsRepositoryTests
+public class TranslationsRepositoryTests : IDisposable
 {
 	private readonly SQLiteConnection connection = new(":memory:");
 	private readonly CultureInfo culture = new("sk");
+
+	public void Dispose()
+	{
+		connection.Dispose();
+		GC.SuppressFinalize(this);
+	}
 
 	private TranslationsRepository CreateRepository()
 	{
@@ -24,8 +30,18 @@ public class TranslationsRepositoryTests
 	{
 		connection.InsertAll(new[]
 		{
-			new TranslationItem { CultureName = "sk", Key = "Hello", Value = "Old" },
-			new TranslationItem { CultureName = "sk", Key = "Hello", Value = "New" },
+			new TranslationItem
+			{
+				CultureName = "sk",
+				Key = "Hello",
+				Value = "Old",
+			},
+			new TranslationItem
+			{
+				CultureName = "sk",
+				Key = "Hello",
+				Value = "New",
+			},
 		});
 	}
 
@@ -48,7 +64,10 @@ public class TranslationsRepositoryTests
 		var repository = CreateRepository();
 		InsertDuplicates();
 
-		var saved = repository.AddTranslations(culture, new Dictionary<string, string> { ["Hello"] = "Latest" });
+		var saved = repository.AddTranslations(culture, new Dictionary<string, string>
+		{
+			["Hello"] = "Latest",
+		});
 
 		Assert.True(saved);
 		var rows = connection.Table<TranslationItem>().ToList();

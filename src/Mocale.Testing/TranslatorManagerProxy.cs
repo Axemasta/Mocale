@@ -10,7 +10,7 @@ namespace Mocale.Testing;
 /// <summary>
 /// Translator Manager Proxy class to enable unit testing of views that use Mocale translations.
 /// </summary>
-public class TranslatorManagerProxy : IInternalTranslatorManager, INotifyPropertyChanged
+public class TranslatorManagerProxy : IInternalTranslatorManager
 {
 	internal Dictionary<string, string> PreferredLocalizations { get; set; } = [];
 
@@ -23,7 +23,7 @@ public class TranslatorManagerProxy : IInternalTranslatorManager, INotifyPropert
 	/// Used internally to provide translations
 	/// </summary>
 	/// <param name="resourceKey"></param>
-	public object? this[string resourceKey] => Translate(resourceKey);
+	public string this[string resourceKey] => Translate(resourceKey);
 
 	/// <inheritdoc/>
 	public string Translate(string key)

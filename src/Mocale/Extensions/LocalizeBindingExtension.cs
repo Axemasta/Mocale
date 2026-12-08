@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
 namespace Mocale.Extensions;
@@ -9,8 +10,8 @@ namespace Mocale.Extensions;
 /// <param name="translatorManager">Translator Manager</param>
 [AcceptEmptyServiceProvider]
 [ContentProperty(nameof(Path))]
-public class LocalizeBindingExtension(ITranslatorManager translatorManager)
-	: LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
+public partial class LocalizeBindingExtension(ITranslatorManager translatorManager)
+    : LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
 {
 	/// <summary>
 	/// Localize Extension
@@ -29,6 +30,13 @@ public class LocalizeBindingExtension(ITranslatorManager translatorManager)
 	/// Binding Path
 	/// </summary>
 	public string Path { get; set; } = ".";
+
+	/// <summary>
+	/// A pre-built binding to use as the bound value, for example one created with <c>BindingBase.Create</c>.
+	/// When set, <see cref="Path"/>, <see cref="Mode"/>, <see cref="Converter"/>, <see cref="ConverterParameter"/>
+	/// and <see cref="Source"/> are ignored; configure these on the binding itself.
+	/// </summary>
+	public BindingBase? ValueBinding { get; set; }
 
 	/// <summary>
 	/// Binding Mode
@@ -83,6 +91,8 @@ public class LocalizeBindingExtension(ITranslatorManager translatorManager)
 	}
 
 	/// <inheritdoc />
+	[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "Binding paths come from XAML and are resolved against types preserved by the XAML compiler.")]
+	[DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties, typeof(Managers.TranslatorManager))]
 	public override MultiBinding ProvideValue(IServiceProvider serviceProvider)
 	{
 		if (!string.IsNullOrEmpty(TranslationKey))
@@ -95,7 +105,7 @@ public class LocalizeBindingExtension(ITranslatorManager translatorManager)
 				Bindings =
 				[
 					new Binding($"[{TranslationKey}]", BindingMode.OneWay, source: translatorManager),
-					new Binding(Path, Mode, Converter, ConverterParameter, source: Source),
+					ValueBinding ?? new Binding(Path, Mode, Converter, ConverterParameter, source: Source),
 				],
 			};
 		}
@@ -110,7 +120,7 @@ public class LocalizeBindingExtension(ITranslatorManager translatorManager)
 				Bindings =
 				[
 					new Binding(nameof(ITranslatorManager.CurrentCulture), BindingMode.OneWay, source: translatorManager),
-					new Binding(Path, Mode, source: Source),
+					ValueBinding ?? new Binding(Path, Mode, source: Source),
 				],
 			};
 		}

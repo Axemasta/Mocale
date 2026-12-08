@@ -50,12 +50,12 @@ jobs:
       - name: Build
         run: dotnet build --no-restore --configuration Release
       - name: Test
-        run: dotnet test --no-build --configuration Release --verbosity normal --collect:"XPlat Code Coverage"
+        run: dotnet test --no-build --configuration Release --verbosity normal --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml --results-directory tests/Mocale.UnitTests/TestResults
         if: github.event_name == 'pull_request'
       - name: Publish Code Coverage To PR
         uses: 5monkeys/cobertura-action@v13
         with:
-          path: tests/Mocale.UnitTests/TestResults/*/coverage.cobertura.xml
+          path: tests/Mocale.UnitTests/TestResults/coverage.cobertura.xml
           minimum_coverage: 5
           show_line: true
           show_branch: true

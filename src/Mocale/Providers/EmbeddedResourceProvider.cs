@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
-
+using Mocale.Serialization;
 namespace Mocale.Providers;
 
 internal partial class EmbeddedResourceProvider(
@@ -74,13 +74,13 @@ internal partial class EmbeddedResourceProvider(
 			return null;
 		}
 
-		try
-		{
-			return JsonSerializer.Deserialize<Dictionary<string, string>>(fileStream) ?? [];
-		}
-		catch (Exception ex)
-		{
-			LogAnExceptionOccurredLoadingParsingAssemblyResourceFilePath(ex, filePath);
+        try
+        {
+            return JsonSerializer.Deserialize(fileStream, LocalizationJsonContext.Default.DictionaryStringString) ?? [];
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "An exception occurred loading & parsing assembly resource {FilePath}", filePath);
 
 			return null;
 		}

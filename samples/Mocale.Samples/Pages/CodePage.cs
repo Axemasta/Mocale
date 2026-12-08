@@ -42,7 +42,7 @@ internal sealed partial class CodePage : ContentPage
 								new Label().SetTranslation(Label.TextProperty, TranslationKeys.BindingPageCityDemoTitle),
 								new Label().SetTranslation(Label.TextProperty, TranslationKeys.BindingPageCityDemoHeading),
 								cityPicker,
-								new Label().SetEnumTranslation(Label.TextProperty, new Binding(nameof(Picker.SelectedItem), source: cityPicker)),
+								new Label().SetEnumTranslation(Label.TextProperty, BindingBase.Create(static (Picker p) => p.SelectedItem, source: cityPicker)),
 							},
 						},
 					},

@@ -21,12 +21,15 @@ public class MocaleInitializeServiceTests : FixtureBase
 	#region Tests
 
 	[Fact]
-	public void Initialize_ShouldSetupLocator_AndInitializeServices()
+	public async Task Initialize_ShouldSetupLocator_AndInitializeServices()
 	{
 		// Arrange
 		var appBuilder = MauiApp.CreateBuilder();
 
 		var localizationManager = new Mock<ILocalizationManager>();
+		var initializeCalled = new TaskCompletionSource();
+		localizationManager.Setup(m => m.Initialize())
+			.Callback(() => initializeCalled.TrySetResult());
 		var translatorManager = new Mock<ITranslatorManager>();
 		var configManager = new Mock<IConfigurationManager<IMocaleConfiguration>>();
 
@@ -63,6 +66,9 @@ public class MocaleInitializeServiceTests : FixtureBase
 
 		Assert.NotNull(MocaleLocator.TranslatorManager);
 		Assert.Equal(translatorManager.Object, MocaleLocator.TranslatorManager);
+
+		// Initialize runs on a background task, wait for it before verifying
+		await initializeCalled.Task.WaitAsync(TimeSpan.FromSeconds(5), TestContext.Current.CancellationToken);
 
 		localizationManager.Verify(m => m.Initialize(), Times.Once);
 	}

@@ -1,8 +1,10 @@
 using Mocale.Abstractions;
 using Mocale.Testing;
+using Mocale.UnitTests.Collections;
 
 namespace Mocale.UnitTests;
 
+[Collection(CollectionNames.MocaleLocatorTests)]
 public class MocaleLocatorTests
 {
 	[Fact]

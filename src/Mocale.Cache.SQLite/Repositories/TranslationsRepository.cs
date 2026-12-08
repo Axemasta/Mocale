@@ -1,14 +1,17 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 
 namespace Mocale.Cache.SQLite.Repositories;
 
+[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "sqlite-net only reflects over TranslationItem, which is preserved by the DynamicDependency on the constructor.")]
 internal partial class TranslationsRepository : RepositoryBase, ITranslationsRepository
 {
 	private readonly Lock writeLock = new();
 
 	#region Constructors
 
+	[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(TranslationItem))]
 	public TranslationsRepository(
 		IDatabaseConnectionProvider databaseConnectionProvider,
 		ILogger<TranslationsRepository> logger)
