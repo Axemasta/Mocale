@@ -102,9 +102,9 @@ public partial class LocalizeMultiBindingTests : FixtureBase<LocalizeMultiBindin
 		Assert.Equal(BindingMode.OneWay, multiBinding.Mode);
 		Assert.Equal(4, multiBinding.Bindings.Count);
 
-        var bindingOne = Assert.IsType<TypedBinding<LocalizeMultiBindingExtension, string>>(multiBinding.Bindings[0]);
-        Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
-        Assert.Equal(Sut, bindingOne.Source);
+		var bindingOne = Assert.IsType<TypedBinding<LocalizeMultiBindingExtension, string>>(multiBinding.Bindings[0]);
+		Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
+		Assert.Equal(Sut, bindingOne.Source);
 
 		var bindingTwo = Assert.IsType<Binding>(multiBinding.Bindings[1]);
 		Assert.Equal("Name", bindingTwo.Path);
@@ -158,9 +158,9 @@ public partial class LocalizeMultiBindingTests : FixtureBase<LocalizeMultiBindin
 		Assert.Equal(BindingMode.OneWay, multiBinding.Mode);
 		Assert.Equal(4, multiBinding.Bindings.Count);
 
-        var bindingOne = Assert.IsType<TypedBinding<LocalizeMultiBindingExtension, string>>(multiBinding.Bindings[0]);
-        Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
-        Assert.Equal(Sut, bindingOne.Source);
+		var bindingOne = Assert.IsType<TypedBinding<LocalizeMultiBindingExtension, string>>(multiBinding.Bindings[0]);
+		Assert.Equal(BindingMode.OneWay, bindingOne.Mode);
+		Assert.Equal(Sut, bindingOne.Source);
 
 		var bindingTwo = Assert.IsType<Binding>(multiBinding.Bindings[1]);
 		Assert.Equal("Name", bindingTwo.Path);

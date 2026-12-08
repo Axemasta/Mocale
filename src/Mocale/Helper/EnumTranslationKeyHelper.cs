@@ -11,14 +11,14 @@ internal static class EnumTranslationKeyHelper
 			: GetKey(@enum, behavior.UseAttribute, behavior.LocalizeAttribute, behavior.AttributePropertyName);
 	}
 
-    private static string GetKey(
-        Enum enumValue,
-        bool useAttribute,
-        [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] Type localizeAttribute,
-        string propertyName)
-    {
-        return useAttribute
-            ? enumValue.GetAttributeValue(localizeAttribute, propertyName) ?? enumValue.ToString()
-            : enumValue.ToString();
-    }
+	private static string GetKey(
+		Enum enumValue,
+		bool useAttribute,
+		[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] Type localizeAttribute,
+		string propertyName)
+	{
+		return useAttribute
+			? enumValue.GetAttributeValue(localizeAttribute, propertyName) ?? enumValue.ToString()
+			: enumValue.ToString();
+	}
 }

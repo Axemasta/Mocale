@@ -11,7 +11,7 @@ namespace Mocale.Extensions;
 [AcceptEmptyServiceProvider]
 [ContentProperty(nameof(Path))]
 public partial class LocalizeBindingExtension(ITranslatorManager translatorManager)
-    : LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
+	: LocalizeMultiBindingExtensionBase(translatorManager), IMultiValueConverter
 {
 	/// <summary>
 	/// Localize Extension

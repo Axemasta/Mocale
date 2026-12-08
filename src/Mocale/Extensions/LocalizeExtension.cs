@@ -29,23 +29,23 @@ public partial class LocalizeExtension(ITranslatorManager translatorManager) : L
 	/// </summary>
 	public IValueConverter? Converter { get; set; }
 
-    private string TranslatedValue => translatorManager[Key!];
+	private string TranslatedValue => translatorManager[Key!];
 
-    /// <inheritdoc />
-    public override BindingBase ProvideValue(IServiceProvider serviceProvider)
-    {
-        Guard.Against.NullOrEmpty(Key, nameof(Key));
+	/// <inheritdoc />
+	public override BindingBase ProvideValue(IServiceProvider serviceProvider)
+	{
+		Guard.Against.NullOrEmpty(Key, nameof(Key));
 
-        return BindingBase.Create<LocalizeExtension, string>(
-            static source => source.TranslatedValue,
-            mode: BindingMode.OneWay,
-            converter: Converter,
-            source: this);
-    }
+		return BindingBase.Create<LocalizeExtension, string>(
+			static source => source.TranslatedValue,
+			mode: BindingMode.OneWay,
+			converter: Converter,
+			source: this);
+	}
 
-    /// <inheritdoc />
-    protected override void OnTranslatorManagerPropertyChanged(object? sender, PropertyChangedEventArgs e)
-    {
-        OnPropertyChanged(nameof(TranslatedValue));
-    }
+	/// <inheritdoc />
+	protected override void OnTranslatorManagerPropertyChanged(object? sender, PropertyChangedEventArgs e)
+	{
+		OnPropertyChanged(nameof(TranslatedValue));
+	}
 }

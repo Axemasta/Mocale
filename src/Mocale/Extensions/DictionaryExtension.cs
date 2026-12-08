@@ -16,7 +16,7 @@ internal static class DictionaryExtension
 		}
 
 		var modifiedValues = updatedValues.Where(uv => currentValues.ContainsKey(uv.Key) &&
-		                                               !currentValues[uv.Key].Equals(uv.Value, StringComparison.Ordinal))
+													   !currentValues[uv.Key].Equals(uv.Value, StringComparison.Ordinal))
 			.ToList();
 
 		if (modifiedValues.Count > 0)
