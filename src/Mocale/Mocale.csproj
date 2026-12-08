@@ -28,7 +28,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Extensions.Caching.Memory"/>
-		<PackageReference Include="ResXResourceReader.NetStandard"/>
 	</ItemGroup>
 
 </Project>

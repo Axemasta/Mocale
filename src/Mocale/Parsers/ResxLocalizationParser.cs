@@ -1,4 +1,4 @@
-using System.Resources.NetStandard;
+using System.Xml.Linq;
 using Ardalis.GuardClauses;
 
 namespace Mocale.Parsers;
@@ -11,16 +11,26 @@ internal partial class ResxLocalizationParser(ILogger<ResxLocalizationParser> lo
 	{
 		try
 		{
-			var reader = new ResXResourceReader(resourceStream);
+			var document = XDocument.Load(resourceStream);
 
+			if (document.Root?.Name.LocalName != "root")
+			{
+				return null;
+			}
 			var localizations = new Dictionary<string, string>();
 
-			var enumerator = reader.GetEnumerator();
-
-			while (enumerator.MoveNext())
+			foreach (var data in document.Root?.Elements("data") ?? [])
 			{
-				var key = (string)enumerator.Key;
-				var value = enumerator.Value as string ?? string.Empty;
+				var key = data.Attribute("name")?.Value;
+
+				if (key is null)
+				{
+					continue;
+				}
+
+				// Only string resources are supported, typed resources (files, images etc) have a type or mimetype
+				var isString = data.Attribute("type") is null && data.Attribute("mimetype") is null;
+				var value = isString ? data.Element("value")?.Value ?? string.Empty : string.Empty;
 
 				localizations.Add(key, value);
 			}

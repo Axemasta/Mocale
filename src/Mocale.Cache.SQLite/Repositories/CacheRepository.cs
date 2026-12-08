@@ -1,12 +1,15 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 
 namespace Mocale.Cache.SQLite.Repositories;
 
+[UnconditionalSuppressMessage("Trimming", "IL2026", Justification = "sqlite-net only reflects over UpdateHistoryItem, which is preserved by the DynamicDependency on the constructor.")]
 internal class CacheRepository : RepositoryBase, ICacheRepository
 {
 	#region Constructors
 
+	[DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(UpdateHistoryItem))]
 	public CacheRepository(
 		IDatabaseConnectionProvider databaseConnectionProvider,
 		ILogger<CacheRepository> logger)
