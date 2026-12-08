@@ -5,6 +5,8 @@ namespace Mocale.Cache.SQLite.Repositories;
 
 internal partial class TranslationsRepository : RepositoryBase, ITranslationsRepository
 {
+	private readonly Lock writeLock = new();
+
 	#region Constructors
 
 	public TranslationsRepository(
@@ -57,7 +59,10 @@ internal partial class TranslationsRepository : RepositoryBase, ITranslationsRep
 				return null;
 			}
 
-			return entities.ToDictionary(t => t.Key, t => t.Value);
+			// Duplicate rows may exist in older caches, the most recent row wins
+			return entities
+				.GroupBy(t => t.Key)
+				.ToDictionary(g => g.Key, g => g.OrderByDescending(t => t.Id).First().Value);
 		}
 		catch (Exception ex)
 		{
@@ -71,21 +76,49 @@ internal partial class TranslationsRepository : RepositoryBase, ITranslationsRep
 	{
 		try
 		{
+			lock (writeLock)
+			{
+				return AddTranslationsInternal(cultureInfo, translations);
+			}
+		}
+		catch (Exception ex)
+		{
+			LogAnExceptionOccurredAddingTranslationsToTheDatabaseForCultureCultureName(logger, ex, cultureInfo.Name);
+			return false;
+		}
+	}
+
+	private bool AddTranslationsInternal(CultureInfo cultureInfo, Dictionary<string, string> translations)
+	{
+		{
 			// Check existing
-			var currentEntities = Connection.Table<TranslationItem>()
+			var allEntities = Connection.Table<TranslationItem>()
 				.Where(t => t.CultureName == cultureInfo.Name)
 				.ToList();
 
+			// Remove duplicate rows left behind by earlier races, keeping the most recent
+			var currentEntities = new List<TranslationItem>();
+
+			foreach (var group in allEntities.GroupBy(t => t.Key))
+			{
+				var ordered = group.OrderByDescending(t => t.Id).ToList();
+				currentEntities.Add(ordered[0]);
+
+				foreach (var duplicate in ordered.Skip(1))
+				{
+					Connection.Delete(duplicate);
+				}
+			}
+
+			var existingKeys = currentEntities.ToDictionary(c => c.Key, c => c);
+
 			var transactionHistory = new List<bool>();
 
-			var newValues = translations.Where(t => currentEntities.All(c => c.Key != t.Key))
-				.ToList();
+			var newTranslations = translations.Where(t => !existingKeys.ContainsKey(t.Key))
+				.ToDictionary(d => d.Key, d => d.Value);
 
-			if (newValues.Count > 0)
+			if (newTranslations.Count > 0)
 			{
-				var newTranslations = translations.Where(t => currentEntities.All(c => c.Key != t.Key))
-					.ToDictionary(d => d.Key, d => d.Value);
-
 				var entities = CreateEntities(cultureInfo, newTranslations);
 
 				var rows = Connection.InsertAll(entities);
@@ -126,11 +159,6 @@ internal partial class TranslationsRepository : RepositoryBase, ITranslationsRep
 			}
 
 			return transactionHistory.All(t => t);
-		}
-		catch (Exception ex)
-		{
-			LogAnExceptionOccurredAddingTranslationsToTheDatabaseForCultureCultureName(logger, ex, cultureInfo.Name);
-			return false;
 		}
 	}
 
